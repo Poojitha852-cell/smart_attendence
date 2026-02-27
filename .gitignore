@@ -1,0 +1,14 @@
+.venv/
+.venv-pooji/
+.venv-new/
+.venv2/
+test_env/
+fresh_env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+database.db
+pip_eval.log
+.VSCode/
+.vscode/

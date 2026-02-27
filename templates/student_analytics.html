@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>{{ student.name }} - Analytics</h2>
+
+<div class="card">
+<p><strong>Attendance %:</strong> {{ percentage }}%</p>
+<p><strong>Total Classes:</strong> {{ total }}</p>
+<p><strong>Present:</strong> {{ present }}</p>
+<p><strong>Absent:</strong> {{ absent }}</p>
+<p><strong>Engagement:</strong> {{ student.engagement }}</p>
+
+{% if percentage < 75 %}
+<p class="alert">⚠ Student At Risk</p>
+{% endif %}
+</div>
+
+<canvas id="studentChart"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+var ctx = document.getElementById('studentChart').getContext('2d');
+new Chart(ctx, {
+type: 'pie',
+data: {
+labels: ['Present', 'Absent'],
+datasets: [{
+data: [{{ present }}, {{ absent }}],
+backgroundColor: ['#4CAF50', '#F44336']
+}]
+}
+});
+</script>
+
+<a href="/">Back</a>
+
+{% endblock %}

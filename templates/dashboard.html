@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+
+<a href="/add">Add Student</a>
+<a href="/export">Download CSV</a>
+<a href="/logout">Logout</a>
+
+<table>
+<tr>
+<th>Name</th>
+<th>Roll</th>
+<th>Attendance %</th>
+<th>Engagement</th>
+<th>Actions</th>
+</tr>
+
+{% for data in student_data %}
+<tr>
+<td>{{ data.student.name }}</td>
+<td>{{ data.student.roll }}</td>
+<td>
+{{ data.percentage }}%
+{% if data.percentage < 75 %}
+<span class="alert">⚠ Low</span>
+{% endif %}
+</td>
+<td>{{ data.student.engagement }}</td>
+<td>
+<a href="/mark/{{ data.student.id }}">Mark</a>
+<a href="/student/{{ data.student.id }}">Analytics</a>
+</td>
+</tr>
+{% endfor %}
+</table>
+
+<h2>Attendance Overview</h2>
+<canvas id="attendanceChart"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+var ctx = document.getElementById('attendanceChart').getContext('2d');
+new Chart(ctx, {
+type: 'bar',
+data: {
+labels: [{% for data in student_data %}"{{ data.student.name }}",{% endfor %}],
+datasets: [{
+label: 'Attendance %',
+data: [{% for data in student_data %}{{ data.percentage }},{% endfor %}]
+}]
+}
+});
+</script>
+
+{% endblock %}
